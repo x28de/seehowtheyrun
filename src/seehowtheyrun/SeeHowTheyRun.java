@@ -34,13 +34,13 @@ public class SeeHowTheyRun implements MouseMotionListener {
 	int [] zuglin = new int[zuganzSum];  /* zug-linien */
 	int lin=0;
 	int [] zuganz = {0,17,17,12,18,16,19, 7, 7};
-//	int [] zugcol = {0, 2,10, 3, 5, 4, 9, 2, 4};
-	int [] zugcol = {0, 1,10, 3, 5, 4, 9, 2, 4};	// second 2 changed to 1
+	int [] zugcol = {0, 2,10, 3, 5, 4, 9, 2, 4};
 	String[] colorStrings = 						// no idea what color numbers were
-		{"#ff00ff", "#b200b2", "#0000ff", "#00ffff", "#00ff00", "#ffff00", "", "", "", "#ffa800", "#ff0000"};
-	// magenta, purple, blue, cyan, green, 6-8 unused, yellow, orange, red
+		{"#ffffff", "",        "#ff0000", "#00ff00", "#0000ff", "#ffff00", "", "", "", "#ffa800", "#cc9900"};
+	// white (dummy), 1 unused, red (line 1 & 7), green (line 3), blue (line 5 & 8), yellow (line 4), 6-8 unused, 
+	// orange (line 6), brown (line 2) 
 	int [] ortanz = {0, 9, 9, 7, 8, 9, 9, 9, 9};
-	float t=0;      /* Zeit */
+	float t=3;      /* Zeit */
 	
 	float min;      /* Minuten */
 	float tim;      /* Zeitangabe */
@@ -183,7 +183,7 @@ public class SeeHowTheyRun implements MouseMotionListener {
 			}
 			
 			/*   GPPLCI (zugcol[lin]);  */    /*  set color              */
-			g.setColor(Color.decode(colorStrings[zugcol[lin]]));
+			g.setColor(Color.white);
 			
 			//	GPPL2 (ortanz[lin],2,pts);
 			gppl2(g, ortanz[lin], pts);
@@ -236,6 +236,7 @@ public class SeeHowTheyRun implements MouseMotionListener {
 
 			float x = xkoor[lin][fr] + (xkoor[lin][to]-xkoor[lin][fr]) *prz/100;
 			float y = ykoor[lin][fr] + (ykoor[lin][to]-ykoor[lin][fr]) *prz/100;
+			if (prz % 100 == 0) x = Integer.MAX_VALUE;
 
 			/*  printf("Um %f Uhr hat er die Koordinaten %f und %f\n", t, x, y); */
 			// System.out.println("Um " + t + " Uhr hat er die Koordinaten " + x + " und " + y);
@@ -292,8 +293,9 @@ public class SeeHowTheyRun implements MouseMotionListener {
 			float yfloat = pts[ptsptr + 2*nz + 1];
 			x = (int) (250 + xfloat * 500);
 			y = (int) (400 - yfloat * 500);
+			if (x >= Integer.MAX_VALUE) continue;
 			g.fillOval(x - 5, y - 5, 10, 10);
-//			g.drawString(zugnr[nz] + "", x + 10, y);
+//			g.drawString(zugnr[ptsptr/2 + nz] + "", x + 10, y);
 		}
 	}
 	
